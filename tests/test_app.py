@@ -32,3 +32,10 @@ def test_delete_participant_returns_404_for_unknown_participant(client):
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Participant not found"
+
+
+def test_activities_endpoint_disables_caching(client):
+    response = client.get("/activities")
+
+    assert response.status_code == 200
+    assert "no-store" in response.headers.get("cache-control", "").lower()
